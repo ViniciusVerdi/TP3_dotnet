@@ -1,0 +1,23 @@
+﻿@model CityBreaks.Web.Models.City
+
+<h2>Detalhes da Cidade</h2>
+
+<div>
+    <h3>@Model.Name</h3>
+    <p><strong>País:</strong> @Model.Country.CountryName</p>
+</div>
+
+<h4>Propriedades</h4>
+@if (Model.Properties != null && Model.Properties.Any())
+{
+    <ul>
+        @foreach (var prop in Model.Properties)
+        {
+            <li>@prop.Name</li>
+        }
+    </ul>
+}
+else
+{
+    <p>Nenhuma propriedade cadastrada.</p>
+}

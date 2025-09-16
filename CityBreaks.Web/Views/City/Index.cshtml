@@ -1,0 +1,36 @@
+﻿@model List<CityBreaks.Web.Models.City>
+
+<h2>Lista de Cidades</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Cidade</th>
+            <th>País</th>
+            <th>Propriedades</th>
+            <th>Detalhes</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var city in Model)
+        {
+            <tr>
+                <td>@city.Name</td>
+                <td>@city.Country.CountryName</td>
+                <td>
+                    <ul>
+                        @foreach (var prop in city.Properties)
+                        {
+                            <li>@prop.Name</li>
+                        }
+                    </ul>
+                </td>
+                <td>
+                    <a asp-controller="City" asp-action="CityDetails" asp-route-name="@city.Name">
+                        Ver detalhes
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

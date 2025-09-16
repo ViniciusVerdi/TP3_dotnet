@@ -1,0 +1,25 @@
+﻿@page "{id:int}"
+@model CityBreaks.Web.Pages.Properties.EditPropertyModel
+@{
+    ViewData["Title"] = "Editar Propriedade";
+}
+
+<h2>Editar Propriedade</h2>
+
+<form method="post">
+    <input type="hidden" asp-for="Property.Id" />
+
+    <div class="form-group">
+        <label asp-for="Property.Name" class="control-label">Nome da Propriedade:</label>
+        <input asp-for="Property.Name" class="form-control" />
+        <span asp-validation-for="Property.Name" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Property.Price" class="control-label">Preço por noite da propriedade:</label>
+        <input asp-for="Property.Price" class="form-control" />
+        <span asp-validation-for="Property.Price" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Salvar</button>
+</form>
